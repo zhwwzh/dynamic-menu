@@ -3,6 +3,7 @@ package net.wcloud.helloworld.dynamicmenu.convert;
 import net.wcloud.helloworld.dynamicmenu.entity.User;
 import net.wcloud.helloworld.dynamicmenu.vo.UserVO;
 import org.mapstruct.Mapper;
+import org.mapstruct.ReportingPolicy;
 import org.mapstruct.factory.Mappers;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -26,7 +27,7 @@ import java.util.List;
  *
  * - 接口中可以定义 Logger（static final），用于 default 方法记录日志。
  */
-@Mapper(componentModel = "spring")
+@Mapper(componentModel = "spring", unmappedTargetPolicy = ReportingPolicy.IGNORE)
 public interface UserConvert {
 
     /** 日志对象（仅 default 方法会用到） */

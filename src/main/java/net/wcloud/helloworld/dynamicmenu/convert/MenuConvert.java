@@ -3,6 +3,7 @@ package net.wcloud.helloworld.dynamicmenu.convert;
 import net.wcloud.helloworld.dynamicmenu.entity.Menu;
 import net.wcloud.helloworld.dynamicmenu.vo.MenuVO;
 import org.mapstruct.Mapper;
+import org.mapstruct.ReportingPolicy;
 
 import java.util.List;
 
@@ -29,7 +30,7 @@ import java.util.List;
  * - 若 MenuVO 中的字段比 Menu 多，需要在此接口中声明 @Mapping
  * - MapStruct 内不支持 logger，如果需要调试映射，请在调用处添加日志，而不是这里
  */
-@Mapper(componentModel = "spring")
+@Mapper(componentModel = "spring", unmappedTargetPolicy = ReportingPolicy.IGNORE)
 public interface MenuConvert {
 
     /**
